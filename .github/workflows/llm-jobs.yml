@@ -1,0 +1,38 @@
+name: llm-jobs
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "任务类型"
+        type: choice
+        options: [test, translate, copy]
+        default: test
+      text:
+        description: "翻译原文 / 文案主题"
+        type: string
+        default: ""
+  schedule:
+    # 每周一 03:17 UTC 保活 + 自检（避开整点，防60天无活动停用定时任务）
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 运行任务
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+        run: |
+          JOB="${{ inputs.job || 'test' }}"
+          python scripts/llm.py "$JOB" "${{ inputs.text }}"

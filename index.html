@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yu 的免费算力小站</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: "PingFang SC","Microsoft YaHei",sans-serif; background:#0b1020; color:#e8ecf8; min-height:100vh; }
+  header { text-align:center; padding:64px 20px 32px; }
+  h1 { font-size:40px; letter-spacing:2px; }
+  header p { margin-top:12px; color:#9fb0d8; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; max-width:1000px; margin:32px auto; padding:0 20px; }
+  .card { border-radius:16px; padding:24px; border:1px solid rgba(255,255,255,.12); }
+  .card h2 { font-size:20px; margin-bottom:8px; }
+  .card p { color:#c4cdea; font-size:14px; line-height:1.7; }
+  .tag { display:inline-block; margin-top:14px; padding:4px 12px; border-radius:999px; font-size:12px; background:rgba(255,255,255,.14); }
+  .c1 { background:linear-gradient(135deg,#052e22,#0a4d38); }
+  .c2 { background:linear-gradient(135deg,#1b1f4b,#2e3a8c); }
+  .c3 { background:linear-gradient(135deg,#3d0c02,#8c2b0e); }
+  .c4 { background:linear-gradient(135deg,#021f33,#065a7a); }
+  footer { text-align:center; padding:32px 20px 48px; color:#7c8cbd; font-size:13px; }
+  #clock { font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <h1>yu 的免费算力小站</h1>
+  <p>四台免费机器，一个小团队 · <span id="clock"></span></p>
+</header>
+<section class="grid">
+  <div class="card c1"><h2>脚本机</h2><p>GitHub Actions，长期跑定时脚本，公开仓库免费不限分钟。</p><span class="tag">空闲中</span></div>
+  <div class="card c2"><h2>翻译文案机</h2><p>智谱 GLM-4.7-Flash 免费 API，翻译和文案重复活全丢给它。</p><span class="tag">空闲中</span></div>
+  <div class="card c3"><h2>魔搭 AMD 机</h2><p>AMD 192GB 显存活动已领取，跑开源大模型和转字幕。</p><span class="tag">空闲中</span></div>
+  <div class="card c4"><h2>双 T4 机</h2><p>Kaggle 双 T4，每周约30小时免费 GPU，攒批处理。</p><span class="tag">等待解锁</span></div>
+</section>
+<footer>由 Muse 搭建 · 运行在 GitHub Pages 免费服务器上</footer>
+<script>
+  function tick(){ document.getElementById('clock').textContent = new Date().toLocaleString('zh-CN'); }
+  tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>

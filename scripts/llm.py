@@ -44,17 +44,27 @@ def groq_chat(prompt):
     return data["choices"][0]["message"]["content"]
 
 
+def zhipu_chat(prompt):
+    key = os.environ["ZHIPU_API_KEY"]
+    data = _post(
+        "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+        {"model": os.environ.get("ZHIPU_MODEL", "glm-4.7-flash"),
+         "messages": [{"role": "user", "content": prompt}]},
+        {"Authorization": f"Bearer {key}"},
+    )
+    return data["choices"][0]["message"]["content"]
+
+
 def chat(prompt):
-    """优先 Gemini，失败或无 Key 时降级 Groq。"""
+    """优先智谱（已实测），失败或无 Key 时降级 Gemini / Groq。"""
     errors = []
-    if os.environ.get("GEMINI_API_KEY"):
-        try:
-            return gemini_chat(prompt)
-        except Exception as e:  # noqa: BLE001
-            errors.append(f"gemini: {e}")
-    if os.environ.get("GROQ_API_KEY"):
-        return groq_chat(prompt)
-    raise SystemExit("没有可用的 API Key（GEMINI_API_KEY / GROQ_API_KEY）" + ("; ".join(errors)))
+    for name, fn in [("ZHIPU_API_KEY", zhipu_chat), ("GEMINI_API_KEY", gemini_chat), ("GROQ_API_KEY", groq_chat)]:
+        if os.environ.get(name):
+            try:
+                return fn(prompt)
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{name}: {e}")
+    raise SystemExit("没有可用的 API Key（ZHIPU_API_KEY / GEMINI_API_KEY / GROQ_API_KEY）" + ("; ".join(errors)))
 
 
 def translate(text, target="中文"):
